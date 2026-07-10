@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVault | Password Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <script>
+        const CONFIG = {
+            nom: "HOUNYEGLE Moriac",
+            portfolio: "https://portfolio-wine-one-oyr5ed4o28.vercel.app"
+        };
+    </script>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo" id="logo-link">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L4 6V12C4 16.5 7.5 20.5 12 22C16.5 20.5 20 16.5 20 12V6L12 2Z" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>SecureVault</span>
+            </a>
+            <nav class="header-nav">
+                <div id="auth-buttons" class="auth-buttons">
+                    <button id="login-btn" class="nav-btn" data-i18n="nav_login">Se connecter</button>
+                    <button id="signup-btn" class="nav-btn nav-btn-primary" data-i18n="nav_signup">Créer un compte</button>
+                </div>
+
+                <div id="user-menu" class="user-menu" style="display: none;">
+                    <button id="nav-generator" class="nav-btn" data-i18n="nav_generator">Générateur</button>
+                    <button id="nav-vaults" class="nav-btn" data-i18n="nav_vaults">Coffres</button>
+                    <div class="user-selector">
+                        <button id="user-btn" class="user-btn">
+                            <div class="user-avatar" id="user-avatar">U</div>
+                            <span id="user-name">User</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <div class="user-info">
+                                <div class="user-info-name" id="dropdown-name">User</div>
+                                <div class="user-info-email" id="dropdown-email">email@example.com</div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item" id="logout-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M9 21H5C3.9 21 3 20.1 3 19V5C3 3.9 3.9 3 5 3H9M16 17L21 12M21 12L16 7M21 12H9" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                <span data-i18n="menu_logout">Se déconnecter</span>
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item dropdown-item-danger" id="delete-account-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 6H21M8 6V4C8 2.9 8.9 2 10 2H14C15.1 2 16 2.9 16 4V6M19 6V20C19 21.1 18.1 22 17 22H7C5.9 22 5 21.1 5 20V6H19Z" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                <span data-i18n="menu_delete_account">Supprimer mon compte</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lang-selector">
+                    <button id="lang-btn" class="nav-btn">
+                        <span id="lang-current">FR</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <button class="lang-option" data-lang="fr">Français</button>
+                        <button class="lang-option" data-lang="en">English</button>
+                        <button class="lang-option" data-lang="es">Español</button>
+                    </div>
+                </div>
+
+                <button id="theme-toggle" class="nav-btn icon-btn" aria-label="Thème">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE LANDING -->
+    <div id="landing-page" class="page">
+        <main>
+            <div class="container">
+                <section class="landing-hero">
+                    <div class="badge">
+                        <span class="badge-line"></span>
+                        <span data-i18n="landing_badge">GESTIONNAIRE DE MOTS DE PASSE</span>
+                        <span class="badge-line"></span>
+                    </div>
+                    <h1 class="hero-title" data-i18n="landing_title">Votre sécurité numérique, simplifiée</h1>
+                    <p class="hero-subtitle" data-i18n="landing_subtitle">Générez, stockez et gérez tous vos mots de passe en toute sécurité dans votre coffre-fort personnel.</p>
+
+                    <div class="landing-cta">
+                        <button class="btn-primary btn-large" id="cta-signup" data-i18n="landing_cta_signup">Créer mon compte gratuit</button>
+                        <button class="btn-outline btn-large" id="cta-login" data-i18n="landing_cta_login">J'ai déjà un compte</button>
+                    </div>
+
+                    <div class="landing-features">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L4 6V12C4 16.5 7.5 20.5 12 22C16.5 20.5 20 16.5 20 12V6L12 2Z" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="feature1_title">Sécurité maximale</h3>
+                            <p data-i18n="feature1_text">Chiffrement local, vos données restent chez vous</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="feature2_title">Générateur intégré</h3>
+                            <p data-i18n="feature2_text">Créez des mots de passe ultra-sécurisés</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M7 11V7C7 4.24 9.24 2 12 2C14.76 2 17 4.24 17 7V11" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="feature3_title">Coffre-fort personnel</h3>
+                            <p data-i18n="feature3_text">Organisez tous vos mots de passe par site</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- PAGE GÉNÉRATEUR -->
+    <div id="generator-page" class="page" style="display: none;">
+        <main>
+            <div class="container">
+                <section class="page-hero">
+                    <div class="badge">
+                        <span class="badge-line"></span>
+                        <span data-i18n="badge">GÉNÉRATEUR SÉCURISÉ</span>
+                        <span class="badge-line"></span>
+                    </div>
+                    <h1 class="hero-title" data-i18n="hero_title">Nouveau mot de passe</h1>
+                    <p class="hero-subtitle" data-i18n="hero_subtitle">Générez et sauvegardez directement dans votre coffre-fort</p>
+                </section>
+
+                <section class="card">
+                    <label class="section-label" data-i18n="site_info_label">Pour quel site ou application ?</label>
+                    <div class="site-info-grid">
+                        <div class="form-group">
+                            <label>
+                                <span data-i18n="vault_site">Nom du site / application</span>
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" id="gen-site" placeholder="Gmail, Facebook, GitHub..." class="input-normal" required>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <span data-i18n="vault_username">Nom d'utilisateur / Email</span>
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" id="gen-username" placeholder="votre.email@exemple.com" class="input-normal" required>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card generator-card">
+                    <div class="password-section">
+                        <label class="section-label" data-i18n="pwd_label">Mot de passe généré</label>
+                        <div class="password-box">
+                            <input type="text" id="password-output" readonly placeholder="—">
+                            <button id="copy-btn" class="copy-btn" title="Copier">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="strength-section">
+                        <div class="section-header">
+                            <label class="section-label" data-i18n="strength_label">Niveau de sécurité</label>
+                            <span id="strength-text" class="strength-badge">—</span>
+                        </div>
+                        <div class="strength-indicators">
+                            <div class="strength-bar" data-level="1"></div>
+                            <div class="strength-bar" data-level="2"></div>
+                            <div class="strength-bar" data-level="3"></div>
+                            <div class="strength-bar" data-level="4"></div>
+                            <div class="strength-bar" data-level="5"></div>
+                        </div>
+                        <div class="strength-info">
+                            <span class="info-label" data-i18n="crack_time">Temps de crack :</span>
+                            <span id="crack-time" class="info-value">—</span>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="option-section">
+                        <div class="section-header">
+                            <label class="section-label" data-i18n="length_label">Longueur</label>
+                            <div class="length-badge">
+                                <span id="length-display">16</span>
+                                <span class="badge-suffix" data-i18n="chars">caractères</span>
+                            </div>
+                        </div>
+                        <div class="slider-wrapper">
+                            <input type="range" id="length-slider" min="4" max="64" value="16" class="slider">
+                            <div class="slider-scale">
+                                <span>4</span><span>16</span><span>32</span><span>48</span><span>64</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="option-section">
+                        <label class="section-label" data-i18n="options_label">Types de caractères</label>
+                        <div class="options-list">
+                            <label class="option-row">
+                                <input type="checkbox" id="uppercase" checked>
+                                <span class="option-check"></span>
+                                <div class="option-info">
+                                    <span class="option-name" data-i18n="opt_upper">Majuscules</span>
+                                    <span class="option-example">A B C D E F</span>
+                                </div>
+                            </label>
+                            <label class="option-row">
+                                <input type="checkbox" id="lowercase" checked>
+                                <span class="option-check"></span>
+                                <div class="option-info">
+                                    <span class="option-name" data-i18n="opt_lower">Minuscules</span>
+                                    <span class="option-example">a b c d e f</span>
+                                </div>
+                            </label>
+                            <label class="option-row">
+                                <input type="checkbox" id="numbers" checked>
+                                <span class="option-check"></span>
+                                <div class="option-info">
+                                    <span class="option-name" data-i18n="opt_numbers">Chiffres</span>
+                                    <span class="option-example">0 1 2 3 4 5</span>
+                                </div>
+                            </label>
+                            <label class="option-row">
+                                <input type="checkbox" id="symbols" checked>
+                                <span class="option-check"></span>
+                                <div class="option-info">
+                                    <span class="option-name" data-i18n="opt_symbols">Symboles</span>
+                                    <span class="option-example">! @ # $ % &</span>
+                                </div>
+                            </label>
+                            <label class="option-row">
+                                <input type="checkbox" id="exclude-similar">
+                                <span class="option-check"></span>
+                                <div class="option-info">
+                                    <span class="option-name" data-i18n="opt_similar">Exclure similaires</span>
+                                    <span class="option-example">i l 1 I 0 O</span>
+                                </div>
+                            </label>
+                            <label class="option-row">
+                                <input type="checkbox" id="exclude-ambiguous">
+                                <span class="option-check"></span>
+                                <div class="option-info">
+                                    <span class="option-name" data-i18n="opt_ambiguous">Exclure ambigus</span>
+                                    <span class="option-example">{ } [ ] ( )</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="action-buttons">
+                        <button id="generate-btn" class="btn-outline">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M23 4V10H17M1 20V14H7M3.51 9A9 9 0 0118.36 5.64L23 10M1 14L5.64 18.36A9 9 0 0020.49 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <span data-i18n="generate_btn">Régénérer</span>
+                        </button>
+                        <button id="save-vault-btn" class="btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M19 21L12 16L5 21V5C5 4.46957 5.21071 3.96086 5.58579 3.58579C5.96086 3.21071 6.46957 3 7 3H17C17.5304 3 18.0391 3.21071 18.4142 3.58579C18.7893 3.96086 19 4.46957 19 5V21Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            <span data-i18n="save_vault_btn">Sauvegarder dans mon coffre</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="metrics">
+                    <div class="metric-card">
+                        <div class="metric-label" data-i18n="metric_entropy">Entropie</div>
+                        <div class="metric-value" id="entropy-value">—</div>
+                        <div class="metric-unit">bits</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label" data-i18n="metric_combinations">Combinaisons</div>
+                        <div class="metric-value" id="combinations-value">—</div>
+                        <div class="metric-unit" data-i18n="metric_possible">possibles</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label" data-i18n="metric_charset">Caractères</div>
+                        <div class="metric-value" id="charset-value">—</div>
+                        <div class="metric-unit" data-i18n="metric_chars">disponibles</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- PAGE COFFRES-FORTS -->
+    <div id="vaults-page" class="page" style="display: none;">
+        <main>
+            <div class="container">
+                <section class="page-hero">
+                    <div class="badge">
+                        <span class="badge-line"></span>
+                        <span data-i18n="vaults_badge">MES COFFRES-FORTS</span>
+                        <span class="badge-line"></span>
+                    </div>
+                    <h1 class="hero-title" data-i18n="vaults_title">Vos mots de passe</h1>
+                    <p class="hero-subtitle" data-i18n="vaults_subtitle">Tous vos mots de passe en sécurité</p>
+                </section>
+
+                <div class="vaults-toolbar">
+                    <div class="search-box">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <input type="text" id="search-vaults" placeholder="Rechercher un site..." data-i18n-placeholder="search_placeholder">
+                    </div>
+                    <button class="btn-primary" id="new-vault-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span data-i18n="new_vault">Nouveau</span>
+                    </button>
+                </div>
+
+                <div class="vaults-grid" id="vaults-grid">
+                    <div class="empty-vaults" id="empty-vaults">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1"/>
+                            <path d="M7 11V7C7 4.24 9.24 2 12 2C14.76 2 17 4.24 17 7V11" stroke="currentColor" stroke-width="1"/>
+                        </svg>
+                        <h3 data-i18n="empty_vaults_title">Aucun mot de passe sauvegardé</h3>
+                        <p data-i18n="empty_vaults_text">Commencez par créer votre premier mot de passe</p>
+                        <button class="btn-primary" id="empty-add-btn" data-i18n="empty_vaults_btn">Créer un mot de passe</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL LOGIN -->
+    <div id="login-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" data-close-modal>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <h2 class="modal-title" data-i18n="login_title">Se connecter</h2>
+            <p class="modal-subtitle" data-i18n="login_subtitle">Bienvenue de retour !</p>
+
+            <form id="login-form" class="modal-form">
+                <div class="form-group">
+                    <label data-i18n="form_email">Email</label>
+                    <input type="email" id="login-email" required placeholder="vous@exemple.com">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="form_password">Mot de passe</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                        <button type="button" class="toggle-password">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" data-i18n="login_submit">Se connecter</button>
+                <p class="modal-switch">
+                    <span data-i18n="login_no_account">Pas de compte ?</span>
+                    <a href="#" id="switch-to-signup" data-i18n="login_switch">Créer un compte</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL SIGNUP -->
+    <div id="signup-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" data-close-modal>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <h2 class="modal-title" data-i18n="signup_title">Créer un compte</h2>
+            <p class="modal-subtitle" data-i18n="signup_subtitle">Rejoignez SecureVault en 30 secondes</p>
+
+            <form id="signup-form" class="modal-form">
+                <div class="form-group">
+                    <label data-i18n="form_name">Nom d'utilisateur</label>
+                    <input type="text" id="signup-name" required placeholder="John Doe" minlength="2">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="form_email">Email</label>
+                    <input type="email" id="signup-email" required placeholder="vous@exemple.com">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="form_password">Mot de passe</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="signup-password" required placeholder="••••••••" minlength="8">
+                        <button type="button" class="toggle-password">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <small data-i18n="password_hint">Minimum 8 caractères</small>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="form_confirm">Confirmer le mot de passe</label>
+                    <input type="password" id="signup-confirm" required placeholder="••••••••" minlength="8">
+                </div>
+                <button type="submit" class="btn-primary" data-i18n="signup_submit">Créer mon compte</button>
+                <p class="modal-switch">
+                    <span data-i18n="signup_has_account">Déjà un compte ?</span>
+                    <a href="#" id="switch-to-login" data-i18n="signup_switch">Se connecter</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL VAULT -->
+    <div id="vault-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" data-close-modal>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <h2 class="modal-title" id="vault-modal-title" data-i18n="vault_add_title">Ajouter un mot de passe</h2>
+            <p class="modal-subtitle" data-i18n="vault_add_subtitle">Sauvegardez vos identifiants en sécurité</p>
+
+            <form id="vault-form" class="modal-form">
+                <input type="hidden" id="vault-id">
+                <div class="form-group">
+                    <label>
+                        <span data-i18n="vault_site">Site / Application</span>
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" id="vault-site" required placeholder="Gmail, GitHub, Facebook...">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <span data-i18n="vault_username">Nom d'utilisateur / Email</span>
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" id="vault-username" required placeholder="votre.email@exemple.com">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <span data-i18n="vault_password_field">Mot de passe</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="vault-password" required placeholder="••••••••">
+                        <button type="button" class="toggle-password">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="vault_url">URL (optionnel)</label>
+                    <input type="url" id="vault-url" placeholder="https://exemple.com">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="vault_notes">Notes (optionnel)</label>
+                    <textarea id="vault-notes" placeholder="Informations supplémentaires..." rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" data-i18n="vault_save">Sauvegarder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR VAULT -->
+    <div id="view-vault-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" data-close-modal>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="vault-view-header">
+                <div class="vault-view-icon" id="view-vault-icon">🌐</div>
+                <div>
+                    <h2 class="modal-title" id="view-vault-title">Site</h2>
+                    <p class="modal-subtitle" id="view-vault-subtitle">—</p>
+                </div>
+            </div>
+
+            <div class="vault-view-content">
+                <div class="vault-view-field">
+                    <label data-i18n="vault_username">Nom d'utilisateur</label>
+                    <div class="view-field-content">
+                        <span id="view-vault-user">—</span>
+                        <button class="copy-mini" data-copy-target="view-vault-user">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="vault-view-field">
+                    <label data-i18n="vault_password_field">Mot de passe</label>
+                    <div class="view-field-content">
+                        <span id="view-vault-password" class="password-hidden">••••••••</span>
+                        <button class="toggle-mini" id="toggle-view-password">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <button class="copy-mini" data-copy-target="view-vault-password">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="vault-view-field" id="view-vault-url-field" style="display: none;">
+                    <label data-i18n="vault_url">URL</label>
+                    <div class="view-field-content">
+                        <a id="view-vault-url" href="#" target="_blank">—</a>
+                    </div>
+                </div>
+                <div class="vault-view-field" id="view-vault-notes-field" style="display: none;">
+                    <label data-i18n="vault_notes">Notes</label>
+                    <div class="view-field-content">
+                        <p id="view-vault-notes">—</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vault-view-actions">
+                <button class="btn-outline" id="edit-vault-btn" data-i18n="vault_edit">Modifier</button>
+                <button class="btn-danger" id="delete-vault-btn" data-i18n="vault_delete">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CONFIRMATION VAULT -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-small">
+            <div class="confirm-icon">⚠️</div>
+            <h2 class="modal-title" data-i18n="confirm_title">Confirmer la suppression ?</h2>
+            <p class="modal-subtitle" data-i18n="confirm_subtitle">Cette action est irréversible.</p>
+            <div class="modal-actions">
+                <button class="btn-outline" data-close-modal data-i18n="confirm_cancel">Annuler</button>
+                <button class="btn-danger" id="confirm-delete-btn" data-i18n="confirm_delete">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SUPPRESSION COMPTE -->
+    <div id="delete-account-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" data-close-modal>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+
+            <div class="delete-warning-icon">⚠️</div>
+            <h2 class="modal-title delete-title" data-i18n="delete_account_title">Supprimer mon compte</h2>
+            <p class="modal-subtitle" data-i18n="delete_account_subtitle">Cette action est définitive et supprimera toutes vos données.</p>
+
+            <div class="delete-warning-box">
+                <p data-i18n="delete_warning_intro">Vous êtes sur le point de supprimer :</p>
+                <ul>
+                    <li>✗ <span data-i18n="delete_warning_1">Votre compte utilisateur</span></li>
+                    <li>✗ <strong><span id="delete-vaults-count">0</span> <span data-i18n="delete_warning_2">mots de passe sauvegardés</span></strong></li>
+                    <li>✗ <span data-i18n="delete_warning_3">Toutes vos données personnelles</span></li>
+                </ul>
+                <p class="delete-warning-final"><strong data-i18n="delete_warning_final">Cette action ne peut pas être annulée.</strong></p>
+            </div>
+
+            <form id="delete-account-form" class="modal-form">
+                <div class="form-group">
+                    <label>
+                        <span data-i18n="delete_confirm_label">Pour confirmer, tapez</span>
+                        <strong class="delete-keyword">SUPPRIMER</strong>
+                    </label>
+                    <input type="text" id="delete-confirm-text" required autocomplete="off" placeholder="SUPPRIMER">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <span data-i18n="delete_password_label">Entrez votre mot de passe</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="delete-password" required placeholder="••••••••">
+                        <button type="button" class="toggle-password">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-outline" data-close-modal data-i18n="delete_cancel">Annuler</button>
+                    <button type="submit" class="btn-danger" data-i18n="delete_submit">Supprimer définitivement</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L4 6V12C4 16.5 7.5 20.5 12 22C16.5 20.5 20 16.5 20 12V6L12 2Z" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <span>SecureVault</span>
+            </div>
+            <div class="footer-right">
+                <span data-i18n="footer_by">Conçu par</span>
+                <a href="#" id="portfolio-link">HOUNYEGLE Moriac</a>
+                <span>© 2025</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
